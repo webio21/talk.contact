@@ -774,13 +774,14 @@
   function submitSearch(e){e.preventDefault();const c=formCase();if(c.error){$('#formError').textContent=c.error;$('#formError').hidden=false;if(c.error.includes('Add the logo image')){$$('.mark-type-add').forEach(x=>{if(x.dataset.uploadTrigger===state.markType){x.classList.remove('tm-add-flash');void x.offsetWidth;x.classList.add('tm-add-flash');}});}return;}$('#formError').hidden=true;if(!state.signedIn&&state.guestUsed){state.pendingCase=c;openSignIn('A second search requires a Contact account. Sign in to receive one additional free search.');return;}if(state.signedIn&&state.memberFreeUsed){state.pendingCase=c;openDepth();return;}if(!state.signedIn)state.guestUsed=true;else state.memberFreeUsed=true;c.isSearchIndex=true;state.cases.unshift(c);renderCase(c);}
   const markNameInput = $('#markName');
   let markNameHadLineBreak = markNameInput.value.includes('\n');
+
   markNameInput.addEventListener('input', () => {
     const hasLineBreak = markNameInput.value.includes('\n');
-    if (markNameHadLineBreak && !hasLineBreak && markNameInput.scrollTop !== 0) {
-      requestAnimationFrame(() => {
-        markNameInput.scrollTop = 0;
-      });
+
+    if (markNameHadLineBreak && !hasLineBreak) {
+      markNameInput.scrollTop = 0;
     }
+
     markNameHadLineBreak = hasLineBreak;
   });
   $$('[data-mark-type]').forEach(b=>b.addEventListener('click',()=>{

@@ -5890,7 +5890,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 
 /* On mobile, shorten the entry composer by 25px overall while preserving readable text. */
 @media (max-width: 760px) {
-    #markName { height: 36px !important; min-height: 36px !important; line-height: 24px; padding-top: 5px; padding-bottom: 5px; box-sizing: border-box; }
+    #markName { height: 36px; min-height: 36px; line-height: 24px; padding-top: 5px; padding-bottom: 5px; box-sizing: border-box; overflow-y: hidden; resize: none; }
     .trademark-form .trademark-field-group:first-child .trademark-composer-bottom {
         min-height: 27px !important;
         height: 27px;
