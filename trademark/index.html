@@ -509,6 +509,7 @@
     setFilingType('word');
     const list=$('#filingChoiceList');
     const records=state.cases.filter(c=>c.isSearchIndex!==false);
+    $('#filingDialogOverlay').classList.toggle('is-empty-history', records.length === 0);
     list.innerHTML=records.length?records.map(c=>`<button class="filing-choice" type="button" data-filing-case="${escapeHTML(c.id)}"><span><strong>${escapeHTML(c.mark)}</strong><small>${escapeHTML(c.markType)} · Class ${escapeHTML(c.classes)}</small></span><span class="filing-choice-check"></span></button>`).join(''):'<p class="filing-choice-empty">No previous AI trademark searches. Start a new filing request below.</p>';
     $$('[data-filing-case]',list).forEach(b=>b.addEventListener('click',()=>{
       if(state.selectedFiling===b.dataset.filingCase){
