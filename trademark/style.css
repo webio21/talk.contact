@@ -4618,7 +4618,7 @@ body.room-mode .messages { padding-top: 18px; }
 .tm-filing-goods { min-height:72px; resize:vertical; }
 .tm-filing-types .mark-type-option { justify-content:center; }
 .tm-filing-class-row { display:grid; grid-template-columns:100px 1fr; gap:9px; }
-.tm-add-class { align-self:flex-start; padding:9px 13px; border-radius:10px; color:var(--accent); background:var(--accent-soft); }
+.tm-add-class { align-self:flex-start; padding:9px 13px; border-radius:10px; color:var(--accent); background:var(--surface-hover); }
 .tm-filing-price { margin-top:8px; padding:13px 15px; border:1px solid var(--border); border-radius:12px; }
 .tm-filing-price>div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; font-size:12px; }
 .tm-filing-price span { color:var(--text-secondary); }
@@ -4853,7 +4853,7 @@ body.room-mode .topbar {
 
 /* Editable class rows: 4px row spacing, removable rows, two-digit class number and a four-line goods/services textarea. */
 .tm-filing-class-row { display: grid; grid-template-columns: 100px minmax(0,1fr) 30px; gap: 8px; align-items: start; }
-.tm-filing-class-row + .tm-filing-class-row { margin-top: 4px; }
+.tm-filing-class-row + .tm-filing-class-row { margin-top: 8px; }
 .tm-filing-class-row .tm-filing-composer { min-width: 0; }
 .tm-filing-class-row .filing-class-number { height: 40px; min-height: 40px; padding: 0 10px; text-align: left; }
 .tm-filing-class-row .tm-filing-item-composer { min-height: 116px; padding: 0 10px; }
@@ -5159,7 +5159,9 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     min-width: 0;
     padding-bottom: 0;
 }
-.tm-filing-class-row + .tm-filing-class-row { margin-top: 4px; }
+#filingClasses .tm-filing-class-row + .tm-filing-class-row {
+    margin-top: 8px !important;
+}
 .tm-filing-class-row > .tm-filing-composer:first-child {
     grid-column: 1;
     grid-row: 1;
@@ -5218,14 +5220,15 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 .tm-filing-class-row .tm-filing-composer { min-width: 0; }
 .tm-add-class {
     align-self: flex-start;
-    min-height: 34px;
+    height: 40px !important;
+    min-height: 40px !important;
     padding: 0 13px;
-    border: 1px solid rgba(0,210,255,.22);
-    border-radius: 9px;
-    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--sidebar);
     color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
     transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .tm-add-class:hover,
@@ -5371,7 +5374,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     .trademark-form .mark-type-options,
     #directFilingForm .tm-filing-types {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 5px;
+        gap: 6px;
         overflow: clip !important;
     }
     .trademark-form .mark-type-option,
@@ -5425,7 +5428,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 #filingClasses { width: 100%; min-width: 0; }
 #filingClasses .tm-filing-class-row {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     column-gap: 8px;
     width: 100%;
     min-width: 0;
@@ -5464,6 +5467,9 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     top: 44px;
     right: auto;
 }
+#filingClasses {
+    margin-top: 4px;
+}
 @media (max-width: 560px) {
     #filingClasses .tm-filing-class-row { grid-template-columns: 92px minmax(0, 1fr); column-gap: 7px; }
     #filingClasses .tm-filing-class-row .filing-class-number { font-size: 11px; padding-left: 7px; }
@@ -5481,19 +5487,10 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     font-size: 11px;
 }
 #filingClasses .tm-filing-class-row .tm-filing-item-composer {
-    margin-right: 2px;
-}
-#filingClasses .tm-filing-class-row .tm-filing-item-composer {
-    width: calc(100% - 2px);
-    max-width: calc(100% - 2px);
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
     box-sizing: border-box;
-}
-@media (max-width: 560px) {
-    #filingClasses .tm-filing-class-row .tm-filing-item-composer {
-        width: calc(100% - 4px);
-        max-width: calc(100% - 4px);
-        margin-right: 4px;
-    }
 }
 
 
@@ -5509,7 +5506,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    gap: 10px;
+    gap: 8px;
     overflow: visible !important;
     box-sizing: border-box;
 }
@@ -5536,10 +5533,10 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 .trademark-form .mark-type-description { display: block; font-size: 10px; line-height: 1.4; white-space: nowrap !important; }
 .trademark-form .mark-type-add { flex: 0 0 30px; width: 30px; height: 30px; margin-left: auto; }
 @media (max-width: 850px) {
-    .trademark-form .mark-type-options { grid-template-columns: 1fr !important; gap: 7px; }
+    .trademark-form .mark-type-options { grid-template-columns: 1fr !important; gap: 6px; }
 }
 @media (max-width: 560px) {
-    .trademark-form .mark-type-options { grid-template-columns: 1fr !important; gap: 7px; }
+    .trademark-form .mark-type-options { grid-template-columns: 1fr !important; gap: 6px; }
     .trademark-form .mark-type-option { min-height: 66px; padding: 8px 13px; gap: 9px; }
     .trademark-form .mark-type-icon { width: 20px; height: 20px; flex-basis: 20px; }
     .trademark-form .mark-type-icon img { width: 20px; height: 20px; }
@@ -5563,6 +5560,10 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 #filingClasses .tm-filing-class-row .filing-class-number::placeholder { text-align: left !important; }
 #filingClasses .tm-filing-class-row .filing-class-item { font-size: 14px; line-height: 1.45; }
 #filingClasses .tm-remove-class { top: 46px !important; }
+#filingClasses .tm-add-class-plus {
+    user-select: none;
+    -webkit-user-select: none;
+}
 @media (max-width: 560px) {
     #filingClasses .tm-filing-class-row .filing-class-number { padding: 0 14px; font-size: 14px; }
 }
@@ -5749,7 +5750,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 #filingClasses { width: 100%; min-width: 0; }
 #filingClasses .tm-filing-class-row {
     display: grid !important;
-    grid-template-columns: 100px minmax(0, 1fr) !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
     column-gap: 8px;
     align-items: stretch !important;
     width: 100%;
@@ -5767,7 +5768,8 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     height: 100%;
 }
 #filingClasses .tm-filing-class-side > .tm-filing-composer:first-child {
-    width: 100%;
+    width: 88px;
+    max-width: 88px;
     min-width: 0;
     min-height: 40px;
     height: 40px;
@@ -5837,6 +5839,12 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     min-height: 30px;
     padding: 0 9px;
     white-space: nowrap;
+}
+.tm-add-class-plus {
+    display: inline-block;
+    margin-right: 4px;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 /* Previous-search and direct-filing routes are mutually exclusive and visibly dim the inactive route. */
@@ -5918,7 +5926,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     #directFilingForm .tm-filing-types .mark-type-icon { width: 23px; height: 23px; flex-basis: 23px; }
     .trademark-form .mark-type-icon img,
     #directFilingForm .tm-filing-types .mark-type-icon img { width: 22px; height: 22px; }
-    #filingClasses .tm-filing-class-row { grid-template-columns: 100px minmax(0, 1fr) !important; column-gap: 6px; }
+    #filingClasses .tm-filing-class-row { grid-template-columns: 88px minmax(0, 1fr) !important; column-gap: 6px; }
     #filingClasses .tm-filing-class-side { min-height: 116px; }
     #filingClasses .tm-filing-class-side .filing-class-number { font-size: 14px !important; }
     #filingClasses .tm-filing-item-composer { padding-left: 10px; padding-right: 10px; }
@@ -5952,7 +5960,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-flow: row !important;
-    gap: 4px !important;
+    gap: 6px !important;
     width: 100%;
     min-width: 0;
     overflow-x: clip !important;
@@ -6032,8 +6040,8 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     }
 
     #filingClasses .tm-filing-class-side > .tm-filing-composer:first-child {
-        flex: 0 0 92px !important;
-        width: 92px !important;
+        flex: 0 0 72px !important;
+        width: 72px !important;
         height: 40px !important;
         min-height: 40px !important;
         padding: 0 10px !important;
@@ -6061,9 +6069,12 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 
     #filingClasses .tm-filing-class-side .tm-add-class {
         position: static !important;
-        flex: 0 0 auto;
-        min-height: 30px;
-        margin: 0 !important;
+        flex: 0 0 92px;
+        width: 92px;
+        box-sizing: border-box;
+        height: 40px !important;
+        min-height: 40px !important;
+        margin-left: auto !important;
         padding: 0 9px;
         align-self: center !important;
         white-space: nowrap;
