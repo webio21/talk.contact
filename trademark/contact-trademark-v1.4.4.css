@@ -206,8 +206,8 @@ button {
 
 .topbar-brand-logo img {
     display: block;
-    width: 150px;
-    height: 25px;
+    width: 132px;
+    height: 22px;
     object-fit: contain;
     user-select: none;
     -webkit-user-drag: none;
@@ -226,11 +226,6 @@ button {
 
     body.sidebar-open .topbar-brand-logo {
         display: none;
-    }
-
-    .topbar-brand-logo img {
-        width: 132px;
-        height: auto;
     }
 
     .topbar-left {
@@ -383,14 +378,6 @@ button {
         display: inline-flex;
         flex: 0 0 auto;
         min-width: 0;
-    }
-
-    .topbar-brand-logo img {
-        display: block;
-        width: 132px;
-        height: auto;
-        max-width: none;
-        object-fit: contain;
     }
 
     .topbar-right .recharge-button {
@@ -3837,6 +3824,14 @@ body.room-mode .messages { padding-top: 18px; }
     letter-spacing: -.015em;
 }
 
+#directFilingForm > .trademark-field-label {
+    margin-bottom: 4px !important;
+}
+
+#directFilingForm > .trademark-field-label:not(:first-child) {
+    margin-top: 12px;
+}
+
 .trademark-composer-wrap {
     width: 100%;
     margin: 0;
@@ -3911,15 +3906,15 @@ body.room-mode .messages { padding-top: 18px; }
 }
 
 .mark-type-name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 .mark-type-description {
     color: var(--text-secondary);
-    font-size: 11px;
-    line-height: 1.35;
+    font-size: 10px;
+    line-height: 1.4;
 }
 
 .mark-upload {
@@ -4484,7 +4479,7 @@ body.room-mode .messages { padding-top: 18px; }
 #markName { height: 36px; min-height: 36px; }
 .trademark-composer-bottom { min-height: 44px; }
 .mark-type-has-upload { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
-.mark-type-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.mark-type-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .mark-type-add { flex: 0 0 36px; width: 36px; height: 36px; display: none; align-items: center; justify-content: center; border-radius: 50%; }
 .mark-type-add[hidden] { display: none !important; }
 .mark-type-option.is-selected .mark-type-add { display: inline-flex; }
@@ -4718,9 +4713,9 @@ body.room-mode .topbar {
     text-align: left;
     white-space: nowrap;
 }
-.mark-type-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; white-space: nowrap; }
+.mark-type-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; white-space: nowrap; }
 .mark-type-name,.mark-type-description { display: block; text-align: left; white-space: nowrap; }
-.mark-type-description { font-size: 10px; line-height: 1.35; color: var(--text-secondary); }
+.mark-type-description { font-size: 10px; line-height: 1.4; color: var(--text-secondary); }
 .mark-type-add, .filing-mark-add {
     flex: 0 0 30px;
     width: 30px;
@@ -4769,7 +4764,7 @@ body.room-mode .topbar {
     .mark-type-icon { width: 20px; height: 20px; flex: 0 0 20px; }
     .mark-type-icon img { width: 20px; height: 20px; }
     .mark-type-name { font-size: 10px; }
-    .mark-type-description { display: block; font-size: 9px; }
+    .mark-type-description { display: block; font-size: 10px; }
     .mark-type-add,.filing-mark-add { width: 26px; height: 26px; flex-basis: 26px; }
 }
 
@@ -4844,7 +4839,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 /* Same Answer 200px image-backed profile cards, plus the compact action dialog for rename/share/delete. */
 .history-action-dialog { width: min(480px,100%); height: auto; max-height: min(82vh,620px); display: flex; flex-direction: column; overflow: hidden; }
 .history-action-dialog .room-dialog-head { flex: 0 0 auto; }
-.history-action-body { min-height: 0; padding: 4px 0 6px; }
+.history-action-body { min-height: 0; padding: 0px 0 6px; }
 .history-action-label { display: block; margin: 0 0 7px; color: var(--text-secondary); font-size: 12px; }
 .history-action-input { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; color: var(--text); background: #fff; font: inherit; font-size: 13px; }
 .history-action-input:focus { border-color: var(--accent); }
@@ -4968,7 +4963,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     justify-content: center;
     min-width: 0;
     width: 100%;
-    gap: 3px;
+    gap: 2px;
     white-space: normal !important;
     text-align: left !important;
 }
@@ -4982,8 +4977,8 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     word-break: normal;
     text-align: left !important;
 }
-.mark-type-name { font-size: 12px; line-height: 1.25; }
-.mark-type-description { font-size: 10px; line-height: 1.3; color: var(--text-secondary); }
+.mark-type-name { font-size: 12px; line-height: 1.2; }
+.mark-type-description { font-size: 10px; line-height: 1.4; color: var(--text-secondary); }
 .mark-type-add,
 .filing-mark-add {
     grid-column: 3;
@@ -5029,9 +5024,9 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     }
     .mark-type-icon { width: 20px; height: 20px; flex: 0 0 20px; }
     .mark-type-icon img { width: 20px; height: 20px; }
-    .mark-type-copy { width: 100%; min-width: 0; align-items: flex-start; gap: 3px; }
-    .mark-type-name { font-size: 10px; line-height: 1.25; }
-    .mark-type-description { display: block; font-size: 9px; line-height: 1.3; }
+    .mark-type-copy { width: 100%; min-width: 0; align-items: flex-start; gap: 2px; }
+    .mark-type-name { font-size: 12px; line-height: 1.2; }
+    .mark-type-description { display: block; font-size: 10px; line-height: 1.4; }
     .mark-type-add,
     .filing-mark-add {
         position: absolute;
@@ -5046,8 +5041,8 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     .mark-type-options,
     .tm-filing-types { gap: 4px; }
     .mark-type-option { min-height: 136px; padding: 7px 5px 36px; }
-    .mark-type-name { font-size: 9px; }
-    .mark-type-description { font-size: 8px; }
+    .mark-type-name { font-size: 12px; }
+    .mark-type-description { font-size: 10px; }
 }
 
 /* Upload preview only takes space when a file actually exists. Switching type does not create a blank gap. */
@@ -5093,7 +5088,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 .trademark-composer .question { border-radius: 0; }
 
 /* Filing form fields: preserve the description width and place remove below the class field. */
-.tm-filing-form { min-width: 0; gap: 9px; }
+.tm-filing-form { min-width: 0; gap: 5px; }
 .filing-dialog-scroll { padding-left: 8px; padding-right: 12px; }
 .tm-filing-class-row {
     position: relative;
@@ -5269,7 +5264,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 .trademark-form .mark-type-options,
 #directFilingForm .tm-filing-types {
     display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -5284,9 +5279,9 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     overflow: visible;
     box-sizing: border-box;
     grid-template-columns: 22px minmax(0, 1fr) 28px;
-    gap: 5px;
-    padding-left: 7px;
-    padding-right: 7px;
+    gap: 4px;
+    padding-left: 14px;
+    padding-right: 14px;
     text-align: left !important;
 }
 .trademark-form .mark-type-copy,
@@ -5323,24 +5318,24 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     .trademark-form .mark-type-option,
     #directFilingForm .tm-filing-types .mark-type-option {
         min-width: 0 !important;
-        min-height: 126px;
-        padding: 8px 6px 38px;
+        min-height: 72px;
+        padding: 8px 6px 10px;
         display: flex !important;
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-start;
-        gap: 5px;
+        gap: 2px;
     }
     .trademark-form .mark-type-name,
     #directFilingForm .tm-filing-types .mark-type-name {
-        font-size: clamp(8px, 2.7vw, 10px);
-        line-height: 1.25;
+        font-size: clamp(8px, 2.7vw, 12px);
+        line-height: 1.2;
     }
     .trademark-form .mark-type-description,
     #directFilingForm .tm-filing-types .mark-type-description {
         display: block !important;
-        font-size: clamp(7.5px, 2.25vw, 9px);
-        line-height: 1.28;
+        font-size: clamp(7.5px, 2.25vw, 10px);
+        line-height: 1.2;
     }
     .trademark-form .mark-type-add,
     #directFilingForm .tm-filing-types .filing-mark-add {
@@ -5352,12 +5347,6 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
         min-width: 26px;
         flex: 0 0 26px;
     }
-}
-@media (max-width: 360px) {
-    .trademark-form .mark-type-options,
-    #directFilingForm .tm-filing-types { gap: 4px; }
-    .trademark-form .mark-type-option,
-    #directFilingForm .tm-filing-types .mark-type-option { padding-left: 5px; padding-right: 5px; }
 }
 
 /* Keep the outer blur fully inside the visible form bounds. */
@@ -5483,9 +5472,9 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 }
 .trademark-form .mark-type-icon { width: 25px; height: 25px; flex: 0 0 25px; }
 .trademark-form .mark-type-icon img { width: 24px; height: 24px; object-fit: contain; }
-.trademark-form .mark-type-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; white-space: nowrap !important; }
-.trademark-form .mark-type-name { font-size: 13px; line-height: 1.3; white-space: nowrap !important; }
-.trademark-form .mark-type-description { display: block; font-size: 10px; line-height: 1.35; white-space: nowrap !important; }
+.trademark-form .mark-type-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; white-space: nowrap !important; }
+.trademark-form .mark-type-name { font-size: 12px; line-height: 1.2; white-space: nowrap !important; }
+.trademark-form .mark-type-description { display: block; font-size: 10px; line-height: 1.4; white-space: nowrap !important; }
 .trademark-form .mark-type-add { flex: 0 0 30px; width: 30px; height: 30px; margin-left: auto; }
 @media (max-width: 850px) {
     .trademark-form .mark-type-options { grid-template-columns: 1fr !important; gap: 7px; }
@@ -5495,7 +5484,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
     .trademark-form .mark-type-option { min-height: 66px; padding: 8px 13px; gap: 9px; }
     .trademark-form .mark-type-icon { width: 20px; height: 20px; flex-basis: 20px; }
     .trademark-form .mark-type-icon img { width: 20px; height: 20px; }
-    .trademark-form .mark-type-name { font-size: 13px; }
+    .trademark-form .mark-type-name { font-size: 12px; }
     .trademark-form .mark-type-description { font-size: 10px; }
 }
 
@@ -5892,4 +5881,157 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 /* Match NOVA/LUMEN user prompt with the AURA user message bubble. */
 #threadContent .tm-user-message {
     background: var(--surface-hover);
+}
+
+/* =========================================================
+   v1.4.4 — final responsive mark selector and mobile class layout
+   Scoped to the New Filing Request modal and the home-entry selector.
+========================================================= */
+
+/* Filing Request: always show the three mark choices as three separate rows. */
+#directFilingForm .tm-filing-types {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 4px !important;
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip !important;
+}
+
+/* Reduce the modal cards by 30px from their current desktop height (76px to 46px),
+   and increase only the icon-to-copy distance. */
+#directFilingForm .tm-filing-types .mark-type-option {
+    display: grid !important;
+    grid-template-columns: 27px minmax(0, 1fr) 28px !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    row-gap: 4px !important;
+    width: 100%;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    padding: 6px 12px !important;
+    box-sizing: border-box !important;
+}
+
+/* The current mobile card minimum is 126px; reduce it by exactly 30px. */
+@media (max-width: 560px) {
+    #directFilingForm .tm-filing-types .mark-type-option {
+        height: 46px !important;
+        min-height: 46px !important;
+        max-height: 46px !important;
+        padding: 8px 12px !important;
+    }
+}
+
+/* Home entry: reduce each card by 20px and use the compact mobile copy spacing
+   at every viewport width. */
+.trademark-form .mark-type-option {
+    min-height: 48px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+.trademark-form .mark-type-copy {
+    gap: 2px !important;
+}
+
+@media (max-width: 560px) {
+    .trademark-form .mark-type-option {
+        min-height: 46px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+    }
+}
+
+/* Mobile filing classes: place the Class control row above the full-width
+   goods/services field so neither input is squeezed or displaced. */
+@media (max-width: 560px) {
+    #filingClasses .tm-filing-class-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        column-gap: 0 !important;
+        row-gap: 8px !important;
+        align-items: start !important;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #filingClasses .tm-filing-class-side {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center !important;
+        gap: 8px;
+        width: 100%;
+        height: auto !important;
+        min-height: 40px !important;
+        min-width: 0;
+    }
+
+    #filingClasses .tm-filing-class-side > .tm-filing-composer:first-child {
+        flex: 0 0 92px !important;
+        width: 92px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 10px !important;
+        box-sizing: border-box;
+    }
+
+    #filingClasses .tm-filing-class-side .filing-class-number {
+        width: 100%;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        font-size: 14px !important;
+        text-align: left !important;
+    }
+
+    #filingClasses .tm-filing-class-side .tm-remove-class {
+        position: static !important;
+        inset: auto !important;
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        margin: 0 !important;
+        align-self: center !important;
+    }
+
+    #filingClasses .tm-filing-class-side .tm-add-class {
+        position: static !important;
+        flex: 0 0 auto;
+        min-height: 30px;
+        margin: 0 !important;
+        padding: 0 9px;
+        align-self: center !important;
+        white-space: nowrap;
+    }
+
+    #filingClasses .tm-filing-item-composer {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 116px;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    #filingClasses .tm-filing-class-row .filing-class-item {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: 108px;
+        min-height: 108px;
+        max-height: 280px;
+        box-sizing: border-box;
+    }
+}
+
+.trademark-form .mark-type-option {
+    padding-right: 10px;
 }

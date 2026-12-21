@@ -67,7 +67,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <a class="topbar-brand-logo" href="#new-search" aria-label="Contact Trademark home">
-          <img draggable="false" src="img/contact_answer_logo.png" alt="Contact">
+          <img draggable="false" src="img/trademark_logo.png" alt="Contact">
         </a>
         <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open sidebar">
           <img draggable="false" src="img/menu.png" class="menu-icon" alt="">
@@ -192,7 +192,7 @@
   <div class="search-box room-dialog filing-dialog" role="dialog" aria-modal="true" aria-labelledby="filingDialogTitle">
     <div class="room-dialog-head">
       <div><h2 id="filingDialogTitle">New Filing Request</h2><p>Choose a previous search or start a filing request with a new trademark.</p></div>
-      <button class="dialog-close" id="closeFilingDialog" type="button" aria-label="Close">×</button>
+      <button class="dialog-close" id="closeFilingDialog" type="button" aria-label="Close"><span class="close-icon">×</span></button>
     </div>
     <div class="filing-dialog-scroll" id="filingDialogScroll">
       <div class="filing-choice-list" id="filingChoiceList"></div>
@@ -244,7 +244,7 @@
 <div class="history-menu" id="roomMenu" role="menu" aria-label="Room options" hidden></div>
 <div class="room-dialog-overlay" id="historyActionOverlay" aria-hidden="true">
   <div class="search-box room-dialog history-action-dialog" role="dialog" aria-modal="true" aria-labelledby="historyActionTitle">
-    <div class="room-dialog-head"><div><h2 id="historyActionTitle">Trademark search</h2><p id="historyActionDescription"></p></div><button class="dialog-close" id="closeHistoryAction" type="button" aria-label="Close">×</button></div>
+    <div class="room-dialog-head"><div><h2 id="historyActionTitle">Trademark search</h2><p id="historyActionDescription"></p></div><button class="dialog-close" id="closeHistoryAction" type="button" aria-label="Close"><span class="close-icon">×</span></button></div>
     <div class="history-action-body" id="historyActionBody"></div>
     <div class="room-dialog-actions tm-history-dialog-actions"><button class="dialog-cancel" id="cancelHistoryAction" type="button">Cancel</button><button class="dialog-save" id="confirmHistoryAction" type="button">Continue</button></div>
   </div>
@@ -308,7 +308,7 @@
   }
   function caseCard(item){return `<div class="tm-brief-card"><div class="tm-card-heading"><span>SEARCH BRIEF</span><span class="tm-domain-label">${escapeHTML(jurisdiction)}</span></div><div class="tm-brief-grid"><div class="tm-brief-item"><span>Trademark</span><strong>${escapeHTML(item.mark)}</strong></div><div class="tm-brief-item"><span>Mark type</span><strong>${escapeHTML(item.markType)}</strong></div><div class="tm-brief-item tm-brief-wide"><span>Goods &amp; services</span><strong>${escapeHTML(item.goods)}</strong></div><div class="tm-brief-item"><span>Class</span><strong>${escapeHTML(item.classes)}</strong></div>${item.fileName?`<div class="tm-brief-item"><span>Logo file</span><strong>${escapeHTML(item.fileName)}</strong></div>`:''}</div></div>`}
   function reportIdFor(item){return item.id==='aurora'?'CT-2026-00408':`DEMO-${String(item.mark||item.id).toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,28)}`;}
-  function reportDownloadMarkup(item){return `<section class="tm-report-download"><button class="tm-report-preview-open" type="button" data-preview-report="${escapeHTML(item.id)}" aria-label="Preview trademark search report"><span class="tm-report-file-badge">PDF</span><span class="tm-report-file-copy"><strong>Preliminary AI trademark search report</strong><span>${escapeHTML(reportIdFor(item))} · ${escapeHTML(item.stage||'Initial AI search')}</span><small>Search brief, candidate comparison and preliminary risk indicators</small></span></button><button class="tm-report-download-button" type="button" data-download-report="${escapeHTML(item.id)}">Download PDF</button></section>`;}
+  function reportDownloadMarkup(item){return `<section class="tm-report-download"><a class="tm-report-preview-open" href="#" target="_blank" rel="noopener noreferrer" aria-label="Preview trademark search report"><span class="tm-report-file-badge">PDF</span><span class="tm-report-file-copy"><strong>Preliminary AI trademark search report</strong><span>${escapeHTML(reportIdFor(item))} · ${escapeHTML(item.stage||'Initial AI search')}</span><small>Search brief, candidate comparison and preliminary risk indicators</small></span></button><button class="tm-report-download-button" type="button" data-download-report="${escapeHTML(item.id)}">Download PDF</button></section>`;}
   function pdfText(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—·•]/g,'-').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim();}
   function pdfLiteral(value){return pdfText(value).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
   function wrapPdfLine(value,max=92){const words=pdfText(value).split(' ');const lines=[];let line='';for(const word of words){const next=line?line+' '+word:word;if(next.length>max&&line){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
@@ -647,7 +647,7 @@
     if(action==='rename'){
       title.textContent=kind.includes('room')?'Rename consultation room':'Rename trademark search';
       desc.textContent='Enter a name that makes this trademark matter easy to identify.';
-      body.innerHTML=`${kind.includes('room')?'': '<label class="history-action-label" for="historyActionInput">Name</label>'}<input id="historyActionInput" class="history-action-input" type="text" maxlength="120" value="${escapeHTML(item.title)}" autocomplete="off">`;
+      body.innerHTML=`<input id="historyActionInput" class="history-action-input" type="text" maxlength="120" value="${escapeHTML(item.title)}" autocomplete="off">`;
       confirm.textContent='Save';
     }else if(action==='share'){
       title.textContent=kind.includes('room')?'Share consultation room':'Share trademark search';
@@ -890,13 +890,54 @@
   $('#searchInput').addEventListener('input',e=>renderSearchDialogResults(e.target.value));
   $('#searchResults').addEventListener('click',e=>{const result=e.target.closest('[data-search-id]');if(!result)return;const id=result.dataset.searchId;if(result.dataset.searchKind==='room')openRoom(id);else{const item=state.cases.find(c=>c.id===id);if(item)renderCase(item);}closeSearchDialog();});
   $('#searchOverlay').addEventListener('click',e=>{if(e.target===$('#searchOverlay'))closeSearchDialog();});
-  $('#sidebarClose').addEventListener('click', () => {
-  $('#sidebar').classList.add('closed');
-});
+const sidebar = $('#sidebar');
 
-$('#mobileMenu').addEventListener('click', () => {
-  $('#sidebar').classList.remove('closed');
-});
+let sidebarAnimationTimer = null;
+
+function clearSidebarAnimation() {
+    sidebar.classList.remove('animate');
+
+    if (sidebarAnimationTimer !== null) {
+        clearTimeout(sidebarAnimationTimer);
+        sidebarAnimationTimer = null;
+    }
+}
+
+function animateSidebar() {
+    clearSidebarAnimation();
+
+    sidebar.classList.add('animate');
+
+    sidebarAnimationTimer = setTimeout(() => {
+        sidebar.classList.remove('animate');
+        sidebarAnimationTimer = null;
+    }, 200);
+}
+
+function openSidebar() {
+    animateSidebar();
+
+    sidebar.classList.remove('closed');
+    sidebar.classList.add('open');
+
+    document.body.classList.add('sidebar-open');
+}
+
+function closeSidebar() {
+    animateSidebar();
+
+    sidebar.classList.remove('open');
+    sidebar.classList.add('closed');
+
+    document.body.classList.remove('sidebar-open');
+}
+
+$('#sidebarClose').addEventListener('click', closeSidebar);
+$('#mobileMenu').addEventListener('click', openSidebar);
+
+window.addEventListener('resize', () => {
+    clearSidebarAnimation();
+}, { passive: true });
   $$('[data-toggle-section]').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.history-section');s.classList.toggle('collapsed');b.setAttribute('aria-expanded',String(!s.classList.contains('collapsed')))}));
   $$('[data-open-recharge]').forEach(b=>b.addEventListener('click',()=>toast('Contact Credits recharge remains available through your account.')));$('#accountAvatar').addEventListener('click',()=>toast('Contact account menu'));
   $('#recentSearchesToggle').addEventListener('click',e=>{const s=e.currentTarget.closest('.history-section');s.classList.toggle('collapsed');e.currentTarget.setAttribute('aria-expanded',String(!s.classList.contains('collapsed')))});
