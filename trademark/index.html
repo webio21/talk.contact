@@ -733,6 +733,12 @@
     }
     if(hint) hint.textContent='Enter the mark exactly as you intend to use it.';
   }
+
+  if(type==='word'){
+    requestAnimationFrame(()=>{
+      $('#filingMarkName')?.focus({ preventScroll: true });
+    });
+  }
 }
   function setFilingLogoPreview(file){const preview=$('#filingLogoPreview');if(!file){preview.hidden=true;preview.innerHTML='';return;}preview.hidden=false;const image=file.type.startsWith('image/')?URL.createObjectURL(file):null;preview.innerHTML=`${image?`<img src="${image}" alt="Uploaded trademark logo">`:''}<span>${escapeHTML(file.name)}</span><button type="button" id="removeFilingLogo">Remove</button>`;$('#removeFilingLogo').addEventListener('click',()=>{$('#filingLogoFile').value='';setFilingLogoPreview(null);});}
   function positionMemberCard(button){const wrap=button.closest('.member-avatar-wrap');const pop=wrap?.querySelector('.member-card-popover');if(!wrap||!pop)return;const rect=button.getBoundingClientRect();const width=Math.min(220,innerWidth-16);pop.style.position='fixed';pop.style.width=width+'px';pop.style.left=Math.max(8,Math.min(rect.left+rect.width/2-width/2,innerWidth-width-8))+'px';pop.style.top='8px';pop.style.bottom='auto';pop.style.zIndex='2147483647';const height=pop.offsetHeight||140;pop.style.top=Math.max(8,Math.min(rect.bottom-1,innerHeight-height-8))+'px';}
@@ -766,7 +772,27 @@
 
   function completePendingSearch(depth='Quick'){const c=state.pendingCase;if(!c)return;state.pendingCase=null;if(!state.memberFreeUsed&&depth==='Quick'){state.memberFreeUsed=true;}else{toast(`${depth} search selected. Contact Credits confirmation is required before a live search is charged.`);}c.isSearchIndex=true;state.cases.unshift(c);closeOverlay('#depthOverlay');closeOverlay('#signInOverlay');renderCase(c);}
   function submitSearch(e){e.preventDefault();const c=formCase();if(c.error){$('#formError').textContent=c.error;$('#formError').hidden=false;if(c.error.includes('Add the logo image')){$$('.mark-type-add').forEach(x=>{if(x.dataset.uploadTrigger===state.markType){x.classList.remove('tm-add-flash');void x.offsetWidth;x.classList.add('tm-add-flash');}});}return;}$('#formError').hidden=true;if(!state.signedIn&&state.guestUsed){state.pendingCase=c;openSignIn('A second search requires a Contact account. Sign in to receive one additional free search.');return;}if(state.signedIn&&state.memberFreeUsed){state.pendingCase=c;openDepth();return;}if(!state.signedIn)state.guestUsed=true;else state.memberFreeUsed=true;c.isSearchIndex=true;state.cases.unshift(c);renderCase(c);}
-  $$('[data-mark-type]').forEach(b=>b.addEventListener('click',()=>{state.markType=b.dataset.markType;updateType();}));
+  const markNameInput = $('#markName');
+  let markNameHadLineBreak = markNameInput.value.includes('\n');
+  markNameInput.addEventListener('input', () => {
+    const hasLineBreak = markNameInput.value.includes('\n');
+    if (markNameHadLineBreak && !hasLineBreak && markNameInput.scrollTop !== 0) {
+      requestAnimationFrame(() => {
+        markNameInput.scrollTop = 0;
+      });
+    }
+    markNameHadLineBreak = hasLineBreak;
+  });
+  $$('[data-mark-type]').forEach(b=>b.addEventListener('click',()=>{
+  state.markType=b.dataset.markType;
+  updateType();
+
+  if(state.markType==='word'){
+    requestAnimationFrame(()=>{
+      $('#markName')?.focus({preventScroll:true});
+    });
+  }
+}));
   $$('.mark-type-add').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();state.markType=b.dataset.uploadTrigger;updateType();$('#markFile').click();}));
   $('#markFile').addEventListener('change',()=>{const f=$('#markFile').files[0];if(!f)return;if(!/\.(pdf|png|jpe?g|bmp|webp)$/i.test(f.name)||f.size>20*1024*1024){toast('Use PDF, PNG, JPG, JPEG, BMP or WEBP up to 20 MB.');clearFile();return;}state.file={file:f,name:f.name,url:f.type.startsWith('image/')?URL.createObjectURL(f):null};$('#markUpload').hidden=false;$('#markUpload').classList.add('is-visible');const p=$('#markFilePreview');p.hidden=false;p.innerHTML=`${state.file.url?`<img src="${state.file.url}" alt="Uploaded mark">`:''}<span>${escapeHTML(f.name)}</span><button type="button" id="removeMarkFile">Remove</button>`;$('#removeMarkFile').addEventListener('click',clearFile);});
   $('#trademarkForm').addEventListener('submit',submitSearch);$('#newSearch').addEventListener('click',resetSearch);$('#newFilingRequest').addEventListener('click',()=>showFilingDialog());

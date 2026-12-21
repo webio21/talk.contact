@@ -4472,11 +4472,10 @@ body.room-mode .messages { padding-top: 18px; }
     .tm-brief-card,.tm-workflow-card,.tm-results-card,.tm-analysis-card { padding: 14px; }
 }
 
-
 /* Contact Trademark v1.1 — scoped corrections and Answer-native Room composition */
 .trademark-empty-state { padding-top: 36px; }
 .trademark-composer .question { height: 76px; min-height: 76px; }
-#markName { height: 36px; min-height: 36px; }
+#markName { font-size: 18px; height: 36px; min-height: 36px; line-height: 24px; box-sizing: border-box; }
 .trademark-composer-bottom { min-height: 44px; }
 .mark-type-has-upload { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
 .mark-type-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -5891,7 +5890,7 @@ pointer-events: none; user-select: none; -webkit-user-drag: none;}
 
 /* On mobile, shorten the entry composer by 25px overall while preserving readable text. */
 @media (max-width: 760px) {
-    #markName { height: 32px !important; min-height: 32px !important; padding-top: 7px; padding-bottom: 3px; }
+    #markName { height: 36px !important; min-height: 36px !important; line-height: 24px; padding-top: 5px; padding-bottom: 5px; box-sizing: border-box; }
     .trademark-form .trademark-field-group:first-child .trademark-composer-bottom {
         min-height: 27px !important;
         height: 27px;
