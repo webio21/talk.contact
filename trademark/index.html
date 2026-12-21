@@ -100,18 +100,6 @@
 
           <div class="trademark-eyebrow">START A TRADEMARK SEARCH</div>
           <form id="trademarkForm" class="trademark-form" novalidate>
-            <div class="trademark-field-group">
-              <label class="trademark-field-label" for="markName">What is the trademark?</label>
-              <div class="composer-wrap trademark-composer-wrap">
-                <div class="composer trademark-composer">
-                  <textarea id="markName" class="question" rows="1" maxlength="160" placeholder="Enter the name or words in your mark... e.g. Coca-Cola" aria-label="Trademark name" autocomplete="off"></textarea>
-                  <div class="composer-bottom trademark-composer-bottom">
-                    <div class="composer-left"><span class="trademark-field-hint" id="markInputHint">Enter the mark exactly as you intend to use it.</span></div>
-                    <div class="composer-right"><span class="trademark-counter" id="markCounter">0 / 160</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <fieldset class="trademark-field-group trademark-type-group">
               <legend class="trademark-field-label">What type of mark are you checking?</legend>
@@ -135,6 +123,19 @@
                 <div class="mark-file-preview" id="markFilePreview" hidden></div>
               </div>
             </fieldset>
+
+            <div class="trademark-field-group">
+              <label class="trademark-field-label" for="markName">What is the trademark?</label>
+              <div class="composer-wrap trademark-composer-wrap">
+                <div class="composer trademark-composer">
+                  <textarea id="markName" class="question" rows="1" maxlength="160" placeholder="Enter the name or words in your mark... e.g. Coca-Cola" aria-label="Trademark name" autocomplete="off"></textarea>
+                  <div class="composer-bottom trademark-composer-bottom">
+                    <div class="composer-left"><span class="trademark-field-hint" id="markInputHint">Enter the mark exactly as you intend to use it.</span></div>
+                    <div class="composer-right"><span class="trademark-counter" id="markCounter">0 / 160</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div class="trademark-field-group">
               <label class="trademark-field-label" for="goodsServices">What will you sell or provide?</label>
@@ -198,9 +199,7 @@
       <div class="filing-choice-list" id="filingChoiceList"></div>
       <div class="tm-or-divider"><span>OR</span></div>
       <div class="tm-filing-form" id="directFilingForm">
-        <label class="trademark-field-label" for="filingMarkName">What is the trademark?</label>
-        <div class="composer trademark-composer tm-filing-composer"><input class="question tm-filing-input" id="filingMarkName" placeholder="Enter trademark name" autocomplete="off"></div>
-        <div class="trademark-field-label">What type of mark are you checking?</div>
+        <div class="trademark-field-label">What type of mark are you registering?</div>
         <div class="mark-type-options tm-filing-types" role="group" aria-label="Trademark type">
           <button type="button" class="mark-type-option is-selected" data-filing-type="word" aria-pressed="true"><span class="mark-type-icon"><img src="img/mark-word.png" alt=""></span><span class="mark-type-copy"><span class="mark-type-name">Word mark</span><span class="mark-type-description">Words, letters or numbers</span></span></button>
           <button type="button" class="mark-type-option mark-type-has-upload" data-filing-type="figurative" aria-pressed="false"><span class="mark-type-icon"><img src="img/mark-logo.png" alt=""></span><span class="mark-type-copy"><span class="mark-type-name">Logo mark</span><span class="mark-type-description">A symbol or visual design</span></span><span class="attach-button mark-type-add filing-mark-add" data-filing-upload="figurative" role="button" tabindex="0" aria-label="Add logo image">+</span></button>
@@ -208,6 +207,8 @@
         </div>
         <input type="file" id="filingLogoFile" accept=".pdf,.png,.jpg,.jpeg,.bmp,.webp,application/pdf,image/png,image/jpeg,image/bmp,image/webp" hidden>
         <div id="filingLogoPreview" class="mark-file-preview" hidden></div>
+        <label class="trademark-field-label" for="filingMarkName">What is the trademark?</label>
+        <div class="composer trademark-composer tm-filing-composer"><input class="question tm-filing-input" id="filingMarkName" placeholder="Enter trademark name" autocomplete="off"></div>
         <div class="trademark-field-label">What will you sell or provide?</div>
         <div class="composer trademark-composer tm-filing-composer tm-filing-goods-wrap"><textarea class="question tm-filing-input tm-filing-goods" id="filingGoods" rows="2" placeholder="Describe your products or services"></textarea></div>
         <div id="filingClasses">
@@ -266,6 +267,9 @@
 <div class="trademark-toast" id="trademarkToast" role="status" aria-live="polite" hidden></div>
 
 <script>
+  window.addEventListener('load', () => {
+    document.getElementById('markName')?.focus({ preventScroll: true });
+  });
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -507,6 +511,13 @@
     const records=state.cases.filter(c=>c.isSearchIndex!==false);
     list.innerHTML=records.length?records.map(c=>`<button class="filing-choice" type="button" data-filing-case="${escapeHTML(c.id)}"><span><strong>${escapeHTML(c.mark)}</strong><small>${escapeHTML(c.markType)} · Class ${escapeHTML(c.classes)}</small></span><span class="filing-choice-check"></span></button>`).join(''):'<p class="filing-choice-empty">No previous AI trademark searches. Start a new filing request below.</p>';
     $$('[data-filing-case]',list).forEach(b=>b.addEventListener('click',()=>{
+      if(state.selectedFiling===b.dataset.filingCase){
+        state.selectedFiling=null;
+        b.classList.remove('is-selected');
+        setFilingChoiceMode(null);
+        return;
+      }
+
       state.selectedFiling=b.dataset.filingCase;
       $$('[data-filing-case]',list).forEach(x=>x.classList.toggle('is-selected',x===b));
       $('#filingMarkName').value='';
@@ -516,7 +527,8 @@
     $('#filingMarkName').oninput=()=>{setFilingChoiceMode('direct');$$('[data-filing-case]').forEach(x=>x.classList.remove('is-selected'));};
     updateFilingPrice();
     $('#filingDialogScroll').scrollTop=0;
-    $('#filingDialogOverlay').classList.add('open');$('#filingDialogOverlay').setAttribute('aria-hidden','false');
+    $('#filingDialogOverlay').classList.add('open');
+    $('#filingDialogOverlay').setAttribute('aria-hidden','false');
   }
   function showMatchingRoom(caseId,filingRequest=null){
     const overlay=document.createElement('div');overlay.className='tm-matching-overlay';
@@ -693,7 +705,35 @@
   function filingClassRowMarkup(){return `<div class="tm-filing-class-row"><div class="tm-filing-class-side"><div class="composer tm-filing-composer"><input class="question tm-filing-input filing-class-number" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Class" aria-label="Class"></div><button type="button" class="tm-remove-class" aria-label="Remove class" disabled><img src="img/delete.png" alt=""></button></div><div class="composer tm-filing-composer tm-filing-item-composer"><textarea class="question tm-filing-input filing-class-item" rows="4" placeholder="Goods / services item" aria-label="Goods and services item"></textarea></div></div>`;}
   function updateFilingRows(){const rows=$$('.tm-filing-class-row',$('#filingClasses'));rows.forEach(row=>{const button=$('.tm-remove-class',row);if(button)button.disabled=rows.length===1;});const add=$('#addFilingClass'),last=rows[rows.length-1],side=last?.querySelector('.tm-filing-class-side');if(add&&side&&add.parentElement!==side)side.appendChild(add);}
   function updateFilingPrice(){const n=Math.max(1,$$('.tm-filing-class-row',$('#filingClasses')).length);const discount=n>=5?50:n===3?20:n===2?10:0;const total=n*696-discount;$('#filingEstimatedTotal').textContent='$'+total.toLocaleString('en-US');$('#filingDiscountNote').textContent=`${n} ${n===1?'class':'classes'} · ${discount?'$'+discount+' discount':'No multi-class discount'}`;updateFilingRows();}
-  function setFilingType(type){state.filingType=type;$$('[data-filing-type]').forEach(button=>{const active=button.dataset.filingType===type;button.classList.toggle('is-selected',active);button.setAttribute('aria-pressed',String(active));});}
+  function setFilingType(type){
+  state.filingType=type;
+
+  $$('[data-filing-type]').forEach(button=>{
+    const active=button.dataset.filingType===type;
+    button.classList.toggle('is-selected',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+
+  const label=$('label[for="filingMarkName"]');
+  const input=$('#filingMarkName');
+  const hint=$('#filingMarkHint');
+
+  if(type==='figurative'){
+    if(label) label.textContent='Describe your logo';
+    if(input){
+      input.placeholder='Briefly describe your logo...';
+      input.maxLength=200;
+    }
+    if(hint) hint.textContent='Describe the visual elements of your logo.';
+  }else{
+    if(label) label.textContent='What is the trademark?';
+    if(input){
+      input.placeholder='Enter the name or words in your mark...';
+      input.maxLength=160;
+    }
+    if(hint) hint.textContent='Enter the mark exactly as you intend to use it.';
+  }
+}
   function setFilingLogoPreview(file){const preview=$('#filingLogoPreview');if(!file){preview.hidden=true;preview.innerHTML='';return;}preview.hidden=false;const image=file.type.startsWith('image/')?URL.createObjectURL(file):null;preview.innerHTML=`${image?`<img src="${image}" alt="Uploaded trademark logo">`:''}<span>${escapeHTML(file.name)}</span><button type="button" id="removeFilingLogo">Remove</button>`;$('#removeFilingLogo').addEventListener('click',()=>{$('#filingLogoFile').value='';setFilingLogoPreview(null);});}
   function positionMemberCard(button){const wrap=button.closest('.member-avatar-wrap');const pop=wrap?.querySelector('.member-card-popover');if(!wrap||!pop)return;const rect=button.getBoundingClientRect();const width=Math.min(220,innerWidth-16);pop.style.position='fixed';pop.style.width=width+'px';pop.style.left=Math.max(8,Math.min(rect.left+rect.width/2-width/2,innerWidth-width-8))+'px';pop.style.top='8px';pop.style.bottom='auto';pop.style.zIndex='2147483647';const height=pop.offsetHeight||140;pop.style.top=Math.max(8,Math.min(rect.bottom-1,innerHeight-height-8))+'px';}
   function auraReviewMarkup(item){
