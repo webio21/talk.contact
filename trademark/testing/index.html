@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07172d">
+<title>Contact Trademark | Human Testing Guide</title>
+<style>
+:root{--navy:#07172d;--navy2:#10294b;--cyan:#00c6f2;--cyan2:#dff8ff;--ink:#14243a;--muted:#617189;--line:#d8e5ef;--surface:#fff;--wash:#f4f9fc;--green:#117d68;--gold:#9a6812;--shadow:0 10px 30px rgba(14,42,70,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef4f8;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.48}
+a{color:#067ca2;text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1220px;margin:0 auto;padding:22px 22px 54px}.hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#06162b 0%,#0a2546 58%,#073b5a 100%);color:#fff;border-radius:18px;padding:28px 34px 26px;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:470px;height:250px;right:-70px;top:-105px;border-radius:50%;background:radial-gradient(ellipse at 40% 65%,rgba(0,198,242,.28),transparent 66%);border:1px solid rgba(93,221,255,.22);transform:rotate(-12deg)}.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.brand-mark{width:42px;height:42px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:22px}.brand-name{font-size:32px;font-weight:750;letter-spacing:-.5px}.brand-name span{color:var(--cyan)}.divider-v{height:38px;width:1px;background:rgba(255,255,255,.48);margin:0 5px}.brand-tag{font-size:12px;color:#b8d9ea;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(25px,3.2vw,38px);line-height:1.1;letter-spacing:-.8px;margin:23px 0 7px;position:relative;z-index:1}.hero p{max-width:760px;color:#d4e8f4;margin:0;font-size:15px;position:relative;z-index:1}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px;position:relative;z-index:1}.chip{border:1px solid rgba(149,223,245,.3);border-radius:999px;padding:6px 11px;font-size:12px;color:#e4f7ff;background:rgba(255,255,255,.06)}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;flex-wrap:wrap;background:rgba(238,244,248,.93);backdrop-filter:blur(10px);padding:12px 0;margin-bottom:10px}.nav a{background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650;color:#30445c}.nav a:hover{border-color:#83dff2;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;box-shadow:var(--shadow)}.stat strong{display:block;color:#111;font-size:25px;line-height:1.1}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.section{margin-top:21px;scroll-margin-top:76px}.section-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}.num{width:29px;height:29px;flex:0 0 29px;border-radius:50%;background:var(--cyan);color:#fff;display:grid;place-items:center;font-weight:800}.section h2{font-size:20px;margin:0;letter-spacing:-.35px}.section-intro{color:var(--muted);font-size:13px;margin:-5px 0 12px 39px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.device{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.device-head{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg,#e3f8ff,#f4fbff);border-bottom:1px solid var(--line)}.device-icon{font-size:23px}.device-head strong{font-size:15px}.device-head small{display:block;color:var(--muted);font-size:11px;font-weight:500}.device-body{padding:11px 13px;font-size:12px}.device-body ul{padding-left:17px;margin:4px 0 0}.device-body li{margin:4px 0}.level{font-weight:750;color:#096d8e}.subnote{background:#f4f9fc; border-radius:7px;padding:10px 12px;font-size:12px;color:#395069;margin-top:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}th{background:#e7f7fc;color:#19344f;text-align:left;font-weight:750;padding:9px 10px;border-bottom:1px solid #cbdde8;white-space:nowrap}td{padding:8px 10px;border-bottom:1px solid #e5edf3;vertical-align:top}tr:last-child td{border-bottom:0}.id{font-weight:750;color:#076f91;white-space:nowrap}.tag{display:inline-block;border-radius:999px;padding:3px 8px;background:#eef5fa;color:#33516a;font-size:10px;font-weight:750;white-space:nowrap}.tag.verified{background:#e2f8f4;color:#08745c}.tag.deep{background:#fff4dc;color:#875c0e}.tag.research{background:#e9edff;color:#4155a1}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.case-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.case-title{padding:10px 12px;background:#f0f9fd;border-bottom:1px solid var(--line);font-size:13px;font-weight:800}.case-items{padding:4px 12px 9px}.case-item{padding:8px 0;border-bottom:1px solid #edf2f6;font-size:12px}.case-item:last-child{border:0}.case-item strong{display:block;font-size:13px}.case-item span{color:var(--muted);display:block;margin-top:2px}
+.asset-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.asset{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;text-align:center}.asset img{display:block;width:100%;height:132px;object-fit:contain;background:#fff;padding:12px}.asset-info{border-top:1px solid #e8eef3;padding:8px 6px 10px}.asset-info strong{font-size:11px;display:block}.asset-info a{font-size:10px;font-weight:700;display:inline-block;margin-top:4px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.route{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.route-head{padding:12px 14px;background:var(--navy2);color:white}.route-head strong{font-size:14px}.route-head small{display:block;color:#c4e7f3;font-size:11px;margin-top:2px}.steps{padding:11px 15px 12px;margin:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:7px 0 7px 34px;border-bottom:1px solid #edf2f6;font-size:12px}.steps li:last-child{border:0}.steps li:before{content:counter(step);position:absolute;left:0;top:7px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#dff7ff;color:#086c8b;font-weight:800;font-size:11px}.two-class{margin:0 14px 14px;background:#f6fbfd;border:1px solid #cfe8f0;border-radius:10px;padding:11px}.two-class .mini-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#657b8f;font-weight:800}.two-class h3{font-size:14px;margin:3px 0 9px}.class-row{display:grid;grid-template-columns:76px 1fr;gap:9px;padding:8px 0;border-top:1px solid #dfeaf0;font-size:11px}.class-row b{color:#0a6f91}.class-row span{color:#334d65}
+.filing-matrix{margin-top:13px}.notice{border:1px solid #bfe6ef;background:#eafaff;border-radius:11px;padding:12px 14px;font-size:12px;margin-top:12px}.notice strong{color:#075f7c}.capture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.capture{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px}.capture strong{font-size:12px;display:block;margin-bottom:5px;color:#173c5a}.capture p{font-size:11px;color:#566c82;margin:0}.record-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px}.record-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.record-card h3{font-size:13px;margin:0 0 7px}.record-card ul{padding-left:17px;margin:0;font-size:11px;color:#4d6279}.record-card li{margin:4px 0}.credit-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#09203a,#0b3e5b);color:white;border-radius:13px;padding:14px 17px;margin-top:13px}.credit-band strong{font-size:13px}.credit-band span{color:#cde9f3;font-size:11px}.credit-pills{display:flex;gap:7px;flex-wrap:wrap}.credit-pills b{font-size:11px;padding:6px 9px;border-radius:7px;background:rgba(255,255,255,.12)}
+.footer{margin-top:22px;text-align:center;color:#6a7c8f;font-size:11px}.footer b{color:#31516b}
+@media(max-width:900px){.asset-grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.record-grid{grid-template-columns:1fr 1fr}.device-grid{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.shell{padding:12px 12px 36px}.hero{padding:22px 19px;border-radius:14px}.brand-name{font-size:19px}.brand-tag{display:none}.divider-v{height:30px}.hero h1{margin-top:19px}.nav{position:static}.stats{gap:8px}.stat{padding:10px}.stat strong{font-size:22px}.routes{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.asset-grid{grid-template-columns:repeat(2,1fr)}.asset img{height:118px}.record-grid,.capture-grid{grid-template-columns:1fr}.section h2{font-size:17px}.section-intro{margin-left:0}.panel{padding:12px}}
+@media print{body{background:white}.shell{max-width:none;padding:0}.hero{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.nav{display:none}.panel,.stat,.device,.case-card,.asset,.route,.record-card{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}.asset-grid{grid-template-columns:repeat(3,1fr)}a{color:inherit}.footer{margin-bottom:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero">
+  <div class="brand"><div class="brand-mark">✦</div><div class="brand-name">Contact<span>™</span></div><div class="divider-v"></div><div><div style="font-size:15px;font-weight:750">TRADEMARK</div><div class="brand-tag">Human testing guide</div></div></div>
+  <h1>Contact Trademark<br>Human Testing Guide</h1>
+  <p>Follow this guide to test the complete experience: guest search, account sign-in, AI results, Filing Request creation, and Provider Matching. Use the sample data and images below.</p>
+  <div class="hero-chips"><span class="chip">PC · Chrome</span><span class="chip">Android · Chrome · Portrait</span><span class="chip">iPhone · Safari · Portrait</span><span class="chip">Search → File → Provider Matching</span></div>
+</header>
+<nav class="nav" aria-label="Page sections"><a href="#environment">Test Environment</a><a href="#search-plan">12 Search Runs</a><a href="#cases">10 Test Cases</a><a href="#assets">6 Test Images</a><a href="#filing">Filing Request</a><a href="#record">What to Record</a></nav>
+<div class="stats">
+  <div class="stat"><strong>10</strong><span>Core trademark test cases</span></div>
+  <div class="stat"><strong>12</strong><span>AI search executions, including 2 re-runs</span></div>
+  <div class="stat"><strong>6</strong><span>Logo image files included</span></div>
+  <div class="stat"><strong>6</strong><span>Filing journeys: 2 paths × 3 devices</span></div>
+</div>
+
+<section class="section" id="environment">
+  <div class="section-head"><span class="num">1</span><h2>Test Environment</h2></div>
+  <p class="section-intro">Use the designated test/staging environment and test accounts with known Credit balances. Confirm the active build/version before starting.</p>
+  <div class="device-grid">
+    <article class="device"><div class="device-head"><span class="device-icon">▣</span><div><strong>Desktop PC</strong><small>Google Chrome · Landscape</small></div></div><div class="device-body"><ul><li>2 Word Mark searches — <span class="level">Verified</span></li><li>1 Logo Mark + 1 Word &amp; Logo — <span class="level">Verified</span></li><li>Re-run the first Word Mark as <b>Research</b> in the same Search Thread</li><li>Complete both Filing Request paths</li></ul></div></article>
+    <article class="device"><div class="device-head"><span class="device-icon">▯</span><div><strong>Android phone</strong><small>Google Chrome · Portrait</small></div></div><div class="device-body"><ul><li>1 Word Mark + 1 Logo Mark + 1 Word &amp; Logo — <span class="level">Deep</span></li><li>Re-run the first Word Mark as <b>Research</b> in the same Search Thread</li><li>Complete both Filing Request paths</li></ul></div></article>
+    <article class="device"><div class="device-head"><span class="device-icon">▯</span><div><strong>iPhone</strong><small>Safari · Portrait</small></div></div><div class="device-body"><ul><li>1 Word Mark + 1 Logo Mark + 1 Word &amp; Logo — <span class="level">Research</span></li><li>Complete both Filing Request paths</li></ul></div></article>
+  </div>
+  <div class="subnote"><b>Guest-to-results journey on each device:</b> Start as an unregistered guest → submit a search request → sign in/register → verify the one-time <b>6 free Credits</b> grant → resume the same request with its original trademark details and uploaded image → choose a search level → review the Credit estimate and confirm → complete the AI search.</div>
+</section>
+
+<section class="section" id="search-plan">
+  <div class="section-head"><span class="num">2</span><h2>Search Execution Plan — 12 Runs</h2></div>
+  <p class="section-intro">Use the exact case IDs and levels below. The two Research re-runs must stay in the original Search Thread and retain the earlier run/history.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Run ID</th><th>Device / Browser</th><th>Case</th><th>Mark Type</th><th>Search Level</th><th>Instruction</th></tr></thead>
+    <tbody>
+      <tr><td class="id">PC-WM-01</td><td>PC · Chrome</td><td>NOVA</td><td>Word Mark</td><td><span class="tag verified">Verified</span></td><td>First Word Mark run; use this result for the Research re-run.</td></tr>
+      <tr><td class="id">PC-WM-02</td><td>PC · Chrome</td><td>NOVVA</td><td>Word Mark</td><td><span class="tag verified">Verified</span></td><td>Second Word Mark run.</td></tr>
+      <tr><td class="id">PC-LM-01</td><td>PC · Chrome</td><td>CROWN</td><td>Logo Mark</td><td><span class="tag verified">Verified</span></td><td>Upload LM-01-CROWN.png.</td></tr>
+      <tr><td class="id">PC-WL-01</td><td>PC · Chrome</td><td>NOVA</td><td>Word &amp; Logo</td><td><span class="tag verified">Verified</span></td><td>Upload WL-01-NOVA.png.</td></tr>
+      <tr><td class="id">PC-WM-01-R1</td><td>PC · Chrome</td><td>NOVA</td><td>Word Mark</td><td><span class="tag research">Research</span></td><td>Re-run from PC-WM-01 in the same Search Thread.</td></tr>
+      <tr><td class="id">AND-WM-01</td><td>Android · Chrome</td><td>ORBIT</td><td>Word Mark</td><td><span class="tag deep">Deep</span></td><td>First Word Mark run; use this result for the Research re-run.</td></tr>
+      <tr><td class="id">AND-LM-01</td><td>Android · Chrome</td><td>EAGLE</td><td>Logo Mark</td><td><span class="tag deep">Deep</span></td><td>Upload LM-02-EAGLE.png.</td></tr>
+      <tr><td class="id">AND-WL-01</td><td>Android · Chrome</td><td>AURA</td><td>Word &amp; Logo</td><td><span class="tag deep">Deep</span></td><td>Upload WL-02-AURA.png.</td></tr>
+      <tr><td class="id">AND-WM-01-R1</td><td>Android · Chrome</td><td>ORBIT</td><td>Word Mark</td><td><span class="tag research">Research</span></td><td>Re-run from AND-WM-01 in the same Search Thread.</td></tr>
+      <tr><td class="id">IOS-WM-01</td><td>iPhone · Safari</td><td>PULSE</td><td>Word Mark</td><td><span class="tag research">Research</span></td><td>One initial Research search.</td></tr>
+      <tr><td class="id">IOS-LM-01</td><td>iPhone · Safari</td><td>COMPASS STAR</td><td>Logo Mark</td><td><span class="tag research">Research</span></td><td>Upload LM-03-COMPASS-STAR.png.</td></tr>
+      <tr><td class="id">IOS-WL-01</td><td>iPhone · Safari</td><td>LUMEN</td><td>Word &amp; Logo</td><td><span class="tag research">Research</span></td><td>Upload WL-03-LUMEN.png.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="subnote"><b>Search-level Credit ranges:</b> Verified 2 Credits · Deep 8 Credits · Research 32 Credits. Planned total: <b>4 Verified + 3 Deep + 5 Research</b> = 192 Credits depending on actual estimates. Always review and confirm the displayed estimate before starting.</div>
+  <div class="credit-band"><div><strong>Suggested test-account balances</strong><br><span>One fresh account per device; each account should receive its 6-Credit welcome grant once.</span></div><div class="credit-pills"><b>Verified: 8 Credits</b><b>Deep: 24 Credits</b><b>Research: 160 Credits</b></div></div>
+</section>
+
+<section class="section" id="cases">
+  <div class="section-head"><span class="num">3</span><h2>10 Mock Trademark Cases</h2></div>
+  <p class="section-intro">Use these exact names, descriptions, goods/services, and Nice Classes for the search runs above.</p>
+  <div class="case-grid">
+    <article class="case-card"><div class="case-title">Word Mark · 4 cases</div><div class="case-items">
+      <div class="case-item"><strong>WM-01 · NOVA</strong><span>Software; SaaS software · Classes 9, 42</span><span>Focus: common word, identical names, cross-class similarity.</span></div>
+      <div class="case-item"><strong>WM-02 · NOVVA</strong><span>Software; SaaS software · Classes 9, 42</span><span>Focus: spelling variation and phonetic similarity.</span></div>
+      <div class="case-item"><strong>WM-03 · ORBIT</strong><span>Clothing, footwear and headwear · Class 25</span><span>Focus: word roots, spelling and pronunciation.</span></div>
+      <div class="case-item"><strong>WM-04 · PULSE</strong><span>Activity tracking software · Classes 9, 42</span><span>Focus: common term and official-record checking.</span></div>
+    </div></article>
+    <article class="case-card"><div class="case-title">Logo Mark · 3 cases</div><div class="case-items">
+      <div class="case-item"><strong>LM-01 · CROWN</strong><span>Five-point crown with a centered diamond detail.</span><span>Cosmetics and skin care products · Class 3</span></div>
+      <div class="case-item"><strong>LM-02 · EAGLE</strong><span>Right-facing eagle head in geometric feather lines.</span><span>Clothing and outdoor apparel · Class 25</span></div>
+      <div class="case-item"><strong>LM-03 · COMPASS STAR</strong><span>Eight-point compass star with a central dot.</span><span>Navigation software and SaaS · Classes 9, 42</span></div>
+    </div></article>
+    <article class="case-card"><div class="case-title">Word &amp; Logo · 3 cases</div><div class="case-items">
+      <div class="case-item"><strong>WL-01 · NOVA</strong><span>NOVA lettering with an arc and sparkle.</span><span>Analytics software and SaaS · Classes 9, 42</span></div>
+      <div class="case-item"><strong>WL-02 · AURA</strong><span>AURA lettering with a lotus graphic.</span><span>Cosmetics and skin care products · Class 3</span></div>
+      <div class="case-item"><strong>WL-03 · LUMEN</strong><span>LUMEN lettering with radiating light rays.</span><span>Downloadable analytics software and SaaS · Classes 9, 42</span></div>
+    </div></article>
+  </div>
+  <div class="subnote"><b>What to assess:</b> Word Mark — spelling, pronunciation and related terms. Logo Mark — visual recognition, shape, composition and similar design elements. Word &amp; Logo — word similarity, image similarity and the combined overall impression.</div>
+</section>
+
+<section class="section" id="assets">
+  <div class="section-head"><span class="num">4</span><h2>Test Images — 6 Files</h2></div>
+  <p class="section-intro">The PNG files are included in the ZIP under <b>assets/</b>. Use the matching file for each Logo Mark or Word &amp; Logo search.</p>
+  <div class="asset-grid">
+    <article class="asset"><a href="assets/LM-01-CROWN.png" target="_blank"><img src="assets/LM-01-CROWN.png" alt="Crown logo test asset"></a><div class="asset-info"><strong>LM-01 · CROWN</strong><a href="assets/LM-01-CROWN.png" download>Download PNG</a></div></article>
+    <article class="asset"><a href="assets/LM-02-EAGLE.png" target="_blank"><img src="assets/LM-02-EAGLE.png" alt="Eagle logo test asset"></a><div class="asset-info"><strong>LM-02 · EAGLE</strong><a href="assets/LM-02-EAGLE.png" download>Download PNG</a></div></article>
+    <article class="asset"><a href="assets/LM-03-COMPASS-STAR.png" target="_blank"><img src="assets/LM-03-COMPASS-STAR.png" alt="Compass star logo test asset"></a><div class="asset-info"><strong>LM-03 · COMPASS STAR</strong><a href="assets/LM-03-COMPASS-STAR.png" download>Download PNG</a></div></article>
+    <article class="asset"><a href="assets/WL-01-NOVA.png" target="_blank"><img src="assets/WL-01-NOVA.png" alt="NOVA word and logo test asset"></a><div class="asset-info"><strong>WL-01 · NOVA</strong><a href="assets/WL-01-NOVA.png" download>Download PNG</a></div></article>
+    <article class="asset"><a href="assets/WL-02-AURA.png" target="_blank"><img src="assets/WL-02-AURA.png" alt="AURA word and logo test asset"></a><div class="asset-info"><strong>WL-02 · AURA</strong><a href="assets/WL-02-AURA.png" download>Download PNG</a></div></article>
+    <article class="asset"><a href="assets/WL-03-LUMEN.png" target="_blank"><img src="assets/WL-03-LUMEN.png" alt="LUMEN word and logo test asset"></a><div class="asset-info"><strong>WL-03 · LUMEN</strong><a href="assets/WL-03-LUMEN.png" download>Download PNG</a></div></article>
+  </div>
+</section>
+
+<section class="section" id="filing">
+  <div class="section-head"><span class="num">5</span><h2>Filing Request — Test Both Paths Separately</h2></div>
+  <p class="section-intro">On <b>each device</b>, complete both paths from start to Provider Matching. Do not stop after opening the form or submitting the request.</p>
+  <div class="routes">
+    <article class="route"><div class="route-head"><strong>Path A · Use Previous Searches</strong><small>Build a Filing Request from an existing search record.</small></div>
+      <ol class="steps"><li>Open <b>New Filing Request</b>.</li><li>Choose a completed record under <b>Previous Searches</b>.</li><li>Verify the trademark name, Mark Type, logo image (if applicable), Goods/Services and Nice Classes are carried over correctly.</li><li>Review or complete the required filing information and validate each class/item.</li><li>Check the displayed fee and filing details.</li><li>Submit the Filing Request and continue to <b>Provider Matching</b>.</li><li>Record the matching status, displayed providers and any next-step action.</li></ol>
+    </article>
+    <article class="route"><div class="route-head"><strong>Path B · Enter a New Trademark</strong><small>Create a Filing Request by entering the mark directly, without using search history.</small></div>
+      <ol class="steps"><li>Open <b>New Filing Request</b> and choose <b>Enter a new trademark</b>.</li><li>Select <b>Word Mark</b> for the dedicated test sample below.</li><li>Enter the mark name and the Goods/Services items for both classes.</li><li>Check that each Class is paired with its own correct item; validate required fields.</li><li>Review the displayed fee and filing details.</li><li>Submit the Filing Request and continue to <b>Provider Matching</b>.</li><li>Record the matching status, displayed providers and any next-step action.</li></ol>
+      <div class="two-class"><div class="mini-label">Dedicated manual-entry filing sample · Word Mark</div><h3>NEXORA</h3><div class="class-row"><b>Class 9</b><span>Downloadable computer software for data analytics.</span></div><div class="class-row"><b>Class 42</b><span>Software as a service (SaaS) featuring software for data analytics.</span></div><div style="font-size:10px;color:#6a7c8f;margin-top:7px">Filing-only sample. Do not add this mark to the 10 search cases or the 12-search count.</div></div>
+    </article>
+  </div>
+  <div class="filing-matrix table-wrap"><table>
+    <thead><tr><th>Device</th><th>Path A · Previous Searches</th><th>Path B · Enter a New Trademark</th></tr></thead>
+    <tbody>
+      <tr><td><b>PC · Chrome</b></td><td>Use completed search <b>NOVA (Word Mark)</b>.</td><td>Create a fresh <b>NEXORA</b> Word Mark request; enter Classes 9 and 42 with the two items above.</td></tr>
+      <tr><td><b>Android · Chrome</b></td><td>Use completed search <b>EAGLE (Logo Mark)</b>; verify the logo carries over.</td><td>Create a fresh <b>NEXORA</b> Word Mark request; enter Classes 9 and 42 with the two items above.</td></tr>
+      <tr><td><b>iPhone · Safari</b></td><td>Use completed search <b>LUMEN (Word &amp; Logo)</b>; verify both wording and image carry over.</td><td>Create a fresh <b>NEXORA</b> Word Mark request; enter Classes 9 and 42 with the two items above.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notice"><strong>Important:</strong> Complete both paths through Provider Matching only. Do not place a real paid filing order or make a real filing payment during this test.</div>
+</section>
+
+<section class="section" id="record">
+  <div class="section-head"><span class="num">6</span><h2>Required Test Notes &amp; Evidence</h2></div>
+  <p class="section-intro">Capture evidence throughout the journey, not only at the final result page.</p>
+  <div class="capture-grid">
+    <article class="capture"><strong>Device &amp; network details</strong><p>Exact device model; OS version; browser/version; portrait or landscape; screen resolution/viewport; Wi-Fi or mobile network; ISP/carrier; speed/latency if available; VPN/proxy; active build/version; tester.</p></article>
+    <article class="capture"><strong>Screenshots for every step</strong><p>Screenshot each important action and result, including guest submission, sign-in, 6-Credit grant, level/estimate confirmation, results, Filing Request form, submission and Provider Matching. Label each file with device and Run ID.</p></article>
+    <article class="capture"><strong>Experience &amp; issues</strong><p>For each step, describe what you did, what happened, whether it was smooth and easy to understand, any confusing text/layout, errors, and exact steps to reproduce the issue. Note an ease score from 1–5.</p></article>
+  </div>
+  <div class="record-grid" style="margin-top:10px">
+    <article class="record-card"><h3>Credits — record for every search</h3><ul><li>Balance before search.</li><li>Credit estimate displayed before confirmation.</li><li>Amount explicitly confirmed.</li><li>Balance after search and actual deduction.</li><li>Credits Used shown on the result page.</li><li>State whether all amounts reconcile correctly; note any mismatch.</li></ul></article>
+    <article class="record-card"><h3>Search time — record for every search</h3><ul><li>Start timing when the tester confirms the selected level and starts the search.</li><li>Stop when the results are fully displayed and usable.</li><li>Record start time, end time and total elapsed seconds.</li><li>Note loading delays, retries, blank states or partial results.</li></ul></article>
+    <article class="record-card"><h3>Full UI &amp; journey coverage</h3><ul><li>Check all visible Trademark pages and elements: inputs, buttons, menus, navigation, modals, validation and functional logic.</li><li>Verify the same guest request resumes after sign-in with its original details and image.</li><li>Check both Filing Request paths on PC, Android and iPhone through Provider Matching.</li><li>Record the status and outcome at each stage.</li></ul></article>
+  </div>
+  <div class="notice"><strong>Suggested screenshot filename:</strong> <code>PC-WM-01-Search-Level-Confirm-20261223-1430.png</code> — include device, test/run ID, step and timestamp so every screenshot can be traced to its test.</div>
+</section>
+
+<footer class="footer"><b>Contact™ Trademark · Human Testing Guide</b><br>Use only the designated test/staging environment. Thank you for recording each step clearly.</footer>
+</div>
+<script>
+// Keep all guidance available without network dependencies.
+document.querySelectorAll('a[href^="#"]').forEach(function(link){link.addEventListener('click',function(){var target=document.querySelector(link.getAttribute('href'));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});});
+</script>
+</body>
+</html>
